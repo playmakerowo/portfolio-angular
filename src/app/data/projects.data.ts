@@ -16,6 +16,34 @@ export interface Project {
 }
 
 export const PROJECTS: readonly Project[] = [
+    {
+    id: 'Control-Gastos',
+    name: 'Control de Gastos',
+    kind: 'Móvil',
+    summary: 'Aplicación móvil para el control y seguimiento de gastos personales o empresariales.',
+    highlights: [
+      'Registro de productos y servicios',
+      'Gastos estimados/reales y ahorros',
+      'Graficos y resumenes de gastos mensuales',
+      'Interfaz comoda para uso diario',
+    ], 
+    stack: ['React Native', 'SQLite', 'JavaScript', 'Expo'],
+    image: { src: 'assets/img/projects/ControlGastos.png', alt: 'Pantalla de la aplicación Control de Gastos', width: 1272, height: 741 },
+    repo: 'https://github.com/playmakerowo/AppGastosExpoV1',
+  },
+      {
+    id: 'Wordle Mobile',
+    name: 'Wordle Mobile',
+    kind: 'Móvil',
+    summary: 'Aplicación móvil del popular juego Wordle.',
+    highlights: [
+      'Versión móvil del juego Wordle',
+      'Interfaz con teclado diseñado para dispositivos móviles',
+    ], 
+    stack: ['React Native', 'SQLite', 'JavaScript', 'Expo'],
+    image: { src: 'assets/img/projects/WordleMovil.png', alt: 'Pantalla de la aplicación Wordle Mobile', width: 1272, height: 741 },
+    repo: 'https://github.com/playmakerowo/Wordle-Mobile',
+  },
   {
     id: 'pokedex',
     name: 'Pokedex',
