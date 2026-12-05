@@ -1,24 +1,33 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 
 <head>
   <meta charset="utf-8">
   <title>Jorge Villagra | Desarrollador</title>
   <base href="./">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="assets/img/JV.png">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+  <meta name="description" content="Portafolio de Jorge Villagra, desarrollador junior e ingeniero en informática. Proyectos web y móviles.">
+  <meta name="theme-color" content="#050d1f">
+  <script>
+    // Aplica el tema antes del primer pintado (ver ThemeService).
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.dataset.theme = theme;
+      if (theme === 'light') document.querySelector('meta[name="theme-color"]').content = '#eef5ff';
+    })();
+  </script>
+  <link rel="icon" type="image/png" href="assets/img/JV.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 </head>
 
-<body class="mat-typography">
+<body>
   <app-root></app-root>
 </body>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-<script>
-  AOS.init();
-</script>
-</html>
 
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</html>

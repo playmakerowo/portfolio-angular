@@ -1,0 +1,44 @@
+// Mismo gradiente en ambos temas: los colores se fijan aquí para asegurar el contraste.
+.cta {
+  --accent: #00d9ff;
+  --on-accent: #001233;
+  --highlight: #fff;
+  --on-highlight: #001a4d;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.5rem 2rem;
+  background: linear-gradient(135deg, #001a4d, #0047b3 55%, #5b21d6);
+  border-color: #2f7dff;
+  color: #fff;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 1.25rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  transition: rotate .25s ease, scale .25s ease;
+}
+
+svg { width: 2.25rem; }
+h2 { font-size: clamp(1.5rem, 4vw, 2.25rem); }
+p { margin: .5rem 0 0; color: #dbeafe; }
+.arrow { display: inline-block; transition: translate .2s ease; }
+.btn:hover .arrow { translate: .25rem 0; }
+
+@media (hover: hover) {
+  .cta:hover { border-color: var(--accent); }
+  .cta:hover .badge { rotate: -8deg; scale: 1.08; }
+}
+
+@media (max-width: 800px) {
+  .cta {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+}

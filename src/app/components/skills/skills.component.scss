@@ -1,32 +1,46 @@
-.skills-container {
-    display: flex;
-    justify-content: center;
-
-    .skills {
-        display: flex;
-        flex-wrap: wrap;
-        width: 750px;
-        justify-content: center;
-
-        .skill {
-            margin: 10px;
-            border: solid;
-            border-radius: 5px;
-            padding: 10px;
-            width: 50px;
-            height: 50px;
-            overflow-y: hidden;
-
-            img {
-                width: 50px;
-                height: 50px;
-            }
-
-            &:hover {
-                transition: transform 0.3s ease;
-                transform: translateY(-15px);
-            }
-        }
-    }
+.group {
+  display: grid;
+  grid-template-columns: 14rem 1fr;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
 }
 
+h3 { font-size: 1.25rem; }
+.group:last-child { padding-bottom: 0; }
+
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .4rem 1rem .4rem .4rem;
+  border-radius: .75rem;
+  background: var(--tile);
+}
+
+// Fondo claro para que los logos oscuros se distingan.
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: .5rem;
+  background: var(--icon-bg);
+
+  &.dark { background: #001a4d; }
+
+  img { width: 1.75rem; height: 1.75rem; object-fit: contain; }
+}
+
+@media (max-width: 640px) {
+  .group { grid-template-columns: 1fr; }
+}

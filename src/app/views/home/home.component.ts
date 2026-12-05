@@ -1,16 +1,16 @@
 import { Component } from '@angular/core';
-import { SkillsComponent } from '../../components/skills/skills.component';
-import { ProjectsComponent } from '../../components/projects/projects.component';
+import { RouterLink } from '@angular/router';
 import { ExperienciaComponent } from '../../components/experiencia/experiencia.component';
-import { FooterComponent } from '../../components/footer/footer.component';
+import { ProjectsCtaComponent } from '../../components/projects-cta/projects-cta.component';
+import { SkillsComponent } from '../../components/skills/skills.component';
+import { ParallaxDirective } from '../../shared/parallax.directive';
+import { RevealDirective } from '../../shared/reveal.directive';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [SkillsComponent, ProjectsComponent, ExperienciaComponent, FooterComponent],
+  imports: [RouterLink, ExperienciaComponent, SkillsComponent, ProjectsCtaComponent, ParallaxDirective, RevealDirective],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
-export class HomeComponent {
-
-}
+export class HomeComponent {}

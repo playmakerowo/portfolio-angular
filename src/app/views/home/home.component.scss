@@ -1,15 +1,27 @@
-main {
-    width: 100%;
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  }
+
+.intro { container-type: inline-size; }
+
+h1 {
+  font-size: min(6.5rem, 15cqi);
+  line-height: 1.2;
 }
 
-.content {
-    display: flex;
-    height: 80vh;
-    justify-content: center;
+.lead { margin-block: 1.5rem 2rem; }
+
+img {
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  justify-self: center;
 }
 
-.pfp {
-    max-width: 25vw;
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  img { order: -1; max-width: 18rem; }
 }
-
-

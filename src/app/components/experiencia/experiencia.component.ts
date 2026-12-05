@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
+import { CountUpDirective } from '../../shared/count-up.directive';
+import { RevealDirective } from '../../shared/reveal.directive';
 
 @Component({
-  selector: 'experiencia',
+  selector: 'app-experiencia',
   standalone: true,
-  imports: [],
+  imports: [CountUpDirective, RevealDirective],
   templateUrl: './experiencia.component.html',
   styleUrl: './experiencia.component.scss'
 })
-export class ExperienciaComponent {
-
-}
+export class ExperienciaComponent {}

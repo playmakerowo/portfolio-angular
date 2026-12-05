@@ -1,3 +1,81 @@
-.spacer {
-    flex: 1 1 auto;
+:host {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  view-transition-name: navbar;
+}
+
+.bar {
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  transition: background-color .3s;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 4.5rem;
+}
+
+a { text-decoration: none; color: var(--text); }
+
+.brand {
+  font: 800 1.5rem var(--display);
+  color: var(--accent);
+}
+
+nav {
+  display: flex;
+  gap: .25rem;
+  padding: .2rem;
+  font-size: .9375rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+
+  a {
+    padding: .3rem .85rem;
+    border-radius: 999px;
+    transition: background-color .2s, color .2s;
+
+    &:hover { background: var(--media); }
+
+    &.active {
+      background: var(--highlight);
+      color: var(--on-highlight);
+      font-weight: 600;
+    }
+  }
+}
+
+.actions { display: flex; align-items: center; gap: .75rem; margin-left: auto; }
+
+.theme {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+
+  &:hover { color: var(--accent); border-color: var(--accent); }
+}
+
+// En movil todo sigue en una fila: menu mas compacto y CV solo con icono.
+@media (max-width: 600px) {
+  .inner,
+  .actions { gap: .4rem; }
+
+  .brand { font-size: 1.25rem; }
+
+  nav {
+    font-size: .8125rem;
+
+    a { padding-inline: .55rem; }
+  }
 }

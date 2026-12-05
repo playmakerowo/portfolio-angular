@@ -1,17 +1,11 @@
-<div class="content">
-    <mat-toolbar>
-        <a mat-button href="assets/files/CV.pdf" target="_blank">Curriculum</a>
-
-        <a mat-icon-button href="mailto:jorgevillagrafredes@gmail.com">
-            <i class="material-icons">email</i>
-        </a>
-
-        <a mat-icon-button href="https://www.linkedin.com/in/jorge-villagra-49ba4329b/" target="_blank">
-            <img src="assets/img/icons/linkedin.png" alt="linkedin">
-        </a>
-
-        <a mat-icon-button href="https://github.com/playmakerowo" target="_blank">
-            <img src="assets/img/icons/github.png" alt="github">
-        </a>
-    </mat-toolbar>
-</div>
+<footer>
+  <div class="container inner">
+    <h2>Hablemos</h2>
+    <ul>
+      <li><a [href]="contact.email">Correo</a></li>
+      <li><a [href]="contact.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a [href]="contact.github" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      <li><app-cv-button /></li>
+    </ul>
+  </div>
+</footer>

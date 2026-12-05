@@ -1,12 +1,16 @@
-<div class="sub-title" data-aos="fade-up" data-aos-duration="900">
-    <h2 class="sub-title-text">Experiencia con</h2>
-</div>
-<div class="skills-container">
-    <div class="skills">
-        @for (item of skills; track item) {
-            <div class="skill" data-aos="fade-up" data-aos-duration="900">
-                <img src="assets/img/skills/{{item}}.png" alt="{{item}}">
-            </div>
+<section class="container section card card-padded" appReveal>
+  <h2>Experiencia con</h2>
+  @for (group of groups; track group.title) {
+    <div class="group">
+      <h3>{{ group.title }}</h3>
+      <ul>
+        @for (skill of group.skills; track skill.icon) {
+          <li>
+            <span class="icon" [class.dark]="skill.icon === 'SQLServer'"><img src="assets/img/skills/{{ skill.icon }}.png" alt="" loading="lazy"></span>
+            {{ skill.name }}
+          </li>
         }
+      </ul>
     </div>
-</div>
+  }
+</section>
