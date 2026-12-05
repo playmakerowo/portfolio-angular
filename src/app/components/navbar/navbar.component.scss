@@ -51,21 +51,6 @@ nav {
 
 .actions { display: flex; align-items: center; gap: .75rem; margin-left: auto; }
 
-.theme {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  cursor: pointer;
-
-  &:hover { color: var(--accent); border-color: var(--accent); }
-}
-
 // En movil todo sigue en una fila: menu mas compacto y CV solo con icono.
 @media (max-width: 600px) {
   .inner,

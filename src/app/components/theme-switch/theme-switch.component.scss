@@ -1,0 +1,84 @@
+:host {
+  --electric: #00d9ff;
+  --ink: #001233;
+  --w: 3.5rem;
+  --h: 2rem;
+  --gap: 3px;
+  --knob: calc(var(--h) - 2 * var(--gap) - 2px);
+  --move: .35s cubic-bezier(.65, 0, .35, 1);
+  display: flex;
+}
+
+// El boton es mas alto que la pista para dar un area tactil comoda.
+button {
+  display: grid;
+  place-items: center;
+  height: 2.75rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.track {
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  background: var(--media);
+  border: 1px solid var(--electric);
+  border-radius: 999px;
+  transition: background-color var(--move), border-color var(--move), box-shadow .2s;
+}
+
+.thumb {
+  position: absolute;
+  top: var(--gap);
+  left: var(--gap);
+  display: grid;
+  place-items: center;
+  width: var(--knob);
+  height: var(--knob);
+  color: var(--ink);
+  background: var(--electric);
+  border-radius: 50%;
+  transition: translate var(--move), background-color var(--move), color var(--move);
+}
+
+svg {
+  grid-area: 1 / 1;
+  width: 65%;
+  height: 65%;
+  transition: opacity var(--move), rotate var(--move);
+}
+
+.sun { opacity: 0; rotate: -90deg; }
+
+// Claro: el circulo se desliza a la derecha y la luna da paso al sol.
+[aria-checked='true'] {
+  .track {
+    background: var(--electric);
+    border-color: var(--accent);
+  }
+
+  .thumb {
+    translate: calc(var(--w) - var(--knob) - 2 * var(--gap) - 2px);
+    color: var(--electric);
+    background: var(--ink);
+  }
+
+  .moon { opacity: 0; rotate: 90deg; }
+  .sun { opacity: 1; rotate: 0deg; }
+}
+
+button:hover .track { box-shadow: 0 0 .75rem rgb(0 217 255 / .55); }
+
+@media (max-width: 600px) {
+  :host { --w: 2.75rem; --h: 1.625rem; }
+}
+
+@media (forced-colors: active) {
+  .track { border-color: ButtonText; }
+  .thumb { color: ButtonFace; background: ButtonText; }
+  [aria-checked='true'] .thumb { color: HighlightText; background: Highlight; }
+}

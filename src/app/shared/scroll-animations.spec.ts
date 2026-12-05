@@ -1,13 +1,13 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { CountUpDirective } from './count-up.directive';
 import { RevealDirective } from './reveal.directive';
 
 @Component({
-  standalone: true,
   imports: [CountUpDirective, RevealDirective],
-  template: '<section appReveal><span appCountUp="4"></span></section>',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  template: '<section appReveal><span appCountUp="4"></span></section>'
 })
 class HostComponent {}
 

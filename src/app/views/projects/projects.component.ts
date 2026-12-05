@@ -7,11 +7,10 @@ type Filter = 'Todos' | Project['kind'];
 
 @Component({
   selector: 'app-projects',
-  standalone: true,
   imports: [ParallaxDirective, RevealDirective],
   templateUrl: './projects.component.html',
   styleUrl: './projects.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ProjectsComponent {
   readonly filters: readonly Filter[] = ['Todos', 'Web', 'Móvil'];

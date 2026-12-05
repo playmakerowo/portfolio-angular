@@ -1,17 +1,16 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { CvButtonComponent } from '../cv-button/cv-button.component';
-import { ThemeService } from '../../core/theme.service';
+import { ThemeSwitchComponent } from '../theme-switch/theme-switch.component';
 import { CONTACT } from '../../data/contact.data';
 
 @Component({
   selector: 'app-navbar',
-  standalone: true,
-  imports: [RouterLink, RouterLinkActive, CvButtonComponent],
+  imports: [RouterLink, RouterLinkActive, CvButtonComponent, ThemeSwitchComponent],
   templateUrl: './navbar.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './navbar.component.scss'
 })
 export class NavbarComponent {
   readonly contact = CONTACT;
-  readonly themes = inject(ThemeService);
 }

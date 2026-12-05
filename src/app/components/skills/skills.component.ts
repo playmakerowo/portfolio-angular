@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RevealDirective } from '../../shared/reveal.directive';
 
 interface Skill {
@@ -8,9 +8,9 @@ interface Skill {
 
 @Component({
   selector: 'app-skills',
-  standalone: true,
   imports: [RevealDirective],
   templateUrl: './skills.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './skills.component.scss'
 })
 export class SkillsComponent {
