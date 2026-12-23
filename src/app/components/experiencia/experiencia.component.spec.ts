@@ -20,4 +20,8 @@ describe('ExperienciaComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('should render a single .achievement card', () => {
+    expect(fixture.nativeElement.querySelectorAll('.achievement').length).toBe(1);
+  });
 });

@@ -1,12 +1,34 @@
-<section class="container section hero card card-padded" appReveal>
-  <div class="intro">
-    <h1 class="gif-text">Desarrollador</h1>
-    <p class="lead">Construyo aplicaciones web y móviles.</p>
-    <a class="btn btn-primary" routerLink="/proyectos">Ver proyectos</a>
-  </div>
-  <img appParallax src="assets/img/pfp.png" alt="Ilustración de Jorge con audífonos, sentado junto a un gato" width="600" height="600">
-</section>
+<div class="band band--hero" id="inicio">
+  <!-- Decorativo: capturas de proyectos en bucle detrás del hero. -->
+  <app-hero-marquee [projects]="projects" />
+  <section class="container hero" aria-labelledby="hero-title">
+    <div class="intro" appReveal>
+      <h1 id="hero-title" class="gif-text">Hola, soy Jorge</h1>
+      <p class="role">Desarrollador web y móvil</p>
+      <p class="lead">Construyo aplicaciones web y móviles cuidando cada detalle, desde la interfaz a la base de datos.</p>
+      <a class="btn btn-primary" routerLink="/" fragment="proyectos">Ver proyectos</a>
+    </div>
+    <!-- LCP: carga prioritaria y sin appReveal (un elemento con opacidad 0 no cuenta como LCP). -->
+    <picture class="portrait">
+      <source srcset="assets/img/pfp.webp" type="image/webp">
+      <img appParallax src="assets/img/pfp.png" alt="Ilustración de Jorge con audífonos, sentado junto a un gato"
+        width="600" height="600" fetchpriority="high">
+    </picture>
+  </section>
+</div>
 
-<app-experiencia />
-<app-skills />
-<app-projects-cta />
+<!-- Experiencia y skills comparten banda para que la foto de fondo sea continua. -->
+<div class="band band--image band--codigo band__stack" id="experiencia">
+  <div class="band__bg" aria-hidden="true"><div class="band__pin"></div></div>
+  <app-experiencia />
+  <app-skills />
+</div>
+<div class="band band--alt band--layered" id="sobre-mi"><app-sobre-mi /></div>
+<div class="band band--image band--ciudad" id="proyectos">
+  <div class="band__bg" aria-hidden="true"><div class="band__pin"></div></div>
+  <app-projects />
+</div>
+<div class="band band--alt band--image band--contacto" id="contacto">
+  <div class="band__bg" aria-hidden="true"><div class="band__pin"></div></div>
+  <app-contacto />
+</div>

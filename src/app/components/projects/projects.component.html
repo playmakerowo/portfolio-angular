@@ -1,0 +1,16 @@
+<section class="container section" aria-labelledby="proyectos-title">
+  <h2 id="proyectos-title">Proyectos</h2>
+
+  <!-- Destacados: logros visibles. Resto: tiles compactos con <details>, bajo "Ver más proyectos". -->
+  <ul class="mosaic" aria-label="Proyectos destacados">
+    @for (project of featured; track project.id) {
+      <li app-project-card featured [project]="project" (openDemo)="demoModal.openRequest($event)"></li>
+    }
+  </ul>
+
+  @if (others.length) {
+    <app-projects-more [projects]="others" (openDemo)="demoModal.openRequest($event)" />
+  }
+
+  <app-demo-modal #demoModal />
+</section>

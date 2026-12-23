@@ -1,18 +1,14 @@
-.group {
+.groups {
   display: grid;
-  grid-template-columns: 14rem 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   gap: 1rem;
-  padding-block: 1.5rem;
-  border-top: 1px solid var(--line);
+  margin-top: 1.5rem;
 }
-
-h3 { font-size: 1.25rem; }
-.group:last-child { padding-bottom: 0; }
 
 ul {
   display: flex;
   flex-wrap: wrap;
-  gap: .75rem;
+  gap: .6rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -39,8 +35,4 @@ li {
   &.dark { background: #001a4d; }
 
   img { width: 1.75rem; height: 1.75rem; object-fit: contain; }
-}
-
-@media (max-width: 640px) {
-  .group { grid-template-columns: 1fr; }
 }

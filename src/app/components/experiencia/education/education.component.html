@@ -1,0 +1,12 @@
+<h3 id="formacion-title">Formación</h3>
+<ul class="education">
+  @for (item of items(); track item.title) {
+    <li>
+      <h4>{{ item.title }}</h4>
+      <p class="meta">{{ item.institution }} · {{ item.status }}</p>
+      @if (item.detail; as detail) {
+        <p class="summary">{{ detail }}</p>
+      }
+    </li>
+  }
+</ul>

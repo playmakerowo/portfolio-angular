@@ -1,27 +1,47 @@
+// El hero ocupa la pantalla visible bajo la barra sticky, con el contenido centrado.
+.band--hero {
+  display: grid;
+  align-items: center;
+  min-height: calc(100svh - var(--nav-h));
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+
 .hero {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   align-items: center;
   gap: 2rem;
-  }
+}
 
 .intro { container-type: inline-size; }
 
 h1 {
-  font-size: min(6.5rem, 15cqi);
+  font-size: min(5.5rem, 12.5cqi);
   line-height: 1.2;
 }
 
-.lead { margin-block: 1.5rem 2rem; }
+.role {
+  margin: .5rem 0 0;
+  font: 700 clamp(1.25rem, 3vw, 1.75rem) var(--display);
+  color: var(--accent);
+}
 
-img {
+.lead { margin-block: 1rem 2rem; }
+
+.portrait {
+  display: block;
   width: 100%;
   max-width: 30rem;
-  height: auto;
   justify-self: center;
+
+  img { display: block; width: 100%; height: auto; }
 }
 
 @media (max-width: 760px) {
   .hero { grid-template-columns: minmax(0, 1fr); }
-  img { order: -1; max-width: 18rem; }
+  .portrait { order: -1; max-width: 18rem; }
 }

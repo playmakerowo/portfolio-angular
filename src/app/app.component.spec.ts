@@ -15,7 +15,8 @@ describe('AppComponent', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const tabs = fixture.nativeElement.querySelectorAll('nav a');
-    expect(tabs.length).toBe(2);
-    expect(tabs[1].getAttribute('href')).toBe('/proyectos');
+    expect(tabs.length).toBe(5);
+    expect(tabs[3].getAttribute('href')).toBe('/#proyectos');
+    expect(tabs[4].getAttribute('href')).toBe('/#contacto');
   });
 });

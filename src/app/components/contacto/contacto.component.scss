@@ -1,0 +1,24 @@
+.contacto {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+
+  @media (min-width: 900px) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+}
+
+// Columna izquierda: título y texto arriba; la parte baja queda libre para la leyenda de la foto.
+// El halo de .on-photo (styles.scss) mantiene el contraste AA sobre la foto.
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  h2 { font-size: clamp(1.75rem, 5vw, 3rem); }
+
+  .lead { color: var(--text); }
+}
+
+app-contact-form { display: block; align-self: start; }

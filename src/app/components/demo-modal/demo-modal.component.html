@@ -1,0 +1,61 @@
+<dialog #dialog class="demo-modal" [class.demo-modal--credential]="policy() === 'credential' || image()"
+  [attr.aria-labelledby]="titleId" (close)="onClosed()" (click)="onBackdropClick($event)">
+  <div class="frame">
+    <header class="bar">
+      <h2 [id]="titleId">{{ title() }}</h2>
+      <div class="bar-actions">
+        <a class="btn" [href]="url()" target="_blank" rel="noopener noreferrer">
+          Abrir en pestaña nueva<span class="sr-only"> (se abre en otra pestaña)</span>
+        </a>
+        <button type="button" class="close" (click)="close()" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <div class="viewport">
+      @if (loading()) {
+        <div class="spinner" role="status">
+          <span class="ring" aria-hidden="true"></span>
+          <span class="sr-only">Cargando…</span>
+        </div>
+      }
+      <!-- sandbox debe ser estático (Angular NG0910) y fijarse antes de src: una rama por política. -->
+      @if (safeUrl(); as src) {
+        @switch (policy()) {
+          @case ('credential') {
+            <iframe [src]="src" [title]="frameTitle()" (load)="loading.set(false)"
+              sandbox="allow-scripts allow-same-origin allow-popups" referrerpolicy="no-referrer"
+              loading="eager"></iframe>
+          }
+          @case ('same-origin') {
+            <iframe [src]="src" [title]="frameTitle()" (load)="loading.set(false)"
+              sandbox="allow-scripts allow-forms allow-popups allow-same-origin" referrerpolicy="no-referrer"
+              loading="eager"></iframe>
+          }
+          @default {
+            <iframe [src]="src" [title]="frameTitle()" (load)="loading.set(false)"
+              sandbox="allow-scripts allow-forms allow-popups" referrerpolicy="no-referrer"
+              loading="eager"></iframe>
+          }
+        }
+      } @else if (image(); as img) {
+        <figure class="shot">
+          <picture>
+            @if (img.fallback) {
+              <source [srcset]="img.src" type="image/webp" />
+            }
+            <img [src]="img.fallback ?? img.src" [width]="img.width" [height]="img.height" [alt]="img.alt"
+              decoding="async" />
+          </picture>
+          <figcaption>
+            {{ title() }}
+            <a [href]="url()" target="_blank" rel="noopener noreferrer">Verificar credencial<span
+                class="sr-only"> (se abre en otra pestaña)</span> <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</dialog>

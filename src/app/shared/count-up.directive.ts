@@ -1,11 +1,21 @@
+/**
+ * Directiva `appCountUp`: contador animado (logro "+N" en ExperienciaComponent).
+ */
 import { Directive, ElementRef, Input, NgZone, OnDestroy, OnInit, inject, numberAttribute } from '@angular/core';
 import { motionAllowed, observeViewport } from './viewport';
 
+/** Duración de la animación (easing ease-out cúbico). */
 const DURATION_MS = 1200;
 
-/** Cuenta desde 0 hasta el valor indicado cuando el número entra en pantalla. */
+/**
+ * Cuenta desde 0 hasta el valor indicado cuando el número entra en pantalla.
+ * A11Y: con reduced motion muestra directamente el valor final.
+ * PERF: observer y requestAnimationFrame fuera de la zona; escribe textContent directamente.
+ * Limpieza: desconecta el observer y cancela el frame pendiente en ngOnDestroy.
+ */
 @Directive({ selector: '[appCountUp]', standalone: true })
 export class CountUpDirective implements OnInit, OnDestroy {
+  /** Valor final del contador. */
   @Input({ required: true, transform: numberAttribute }) appCountUp = 0;
 
   private readonly element: HTMLElement = inject(ElementRef).nativeElement;

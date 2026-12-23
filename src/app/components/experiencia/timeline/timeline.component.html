@@ -1,0 +1,17 @@
+<h3 id="trayectoria-title">Trayectoria</h3>
+<ol class="timeline">
+  @for (job of jobs(); track job.company + job.start) {
+    <li class="job">
+      <h4>{{ job.role }} <span class="company">· {{ job.company }}</span></h4>
+      <p class="meta">
+        <time [attr.datetime]="job.start">{{ job.period }}</time> · {{ job.location }}
+      </p>
+      <p class="summary">{{ job.summary }}</p>
+      <ul class="chips" aria-label="Tecnologías">
+        @for (tag of job.tags; track tag) {
+          <li>{{ tag }}</li>
+        }
+      </ul>
+    </li>
+  }
+</ol>

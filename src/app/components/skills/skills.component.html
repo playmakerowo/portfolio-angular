@@ -1,16 +1,18 @@
-<section class="container section card card-padded" appReveal>
-  <h2>Experiencia con</h2>
-  @for (group of groups; track group.title) {
-    <div class="group">
-      <h3>{{ group.title }}</h3>
-      <ul>
-        @for (skill of group.skills; track skill.icon) {
-          <li>
-            <span class="icon" [class.dark]="skill.icon === 'SQLServer'"><img src="assets/img/skills/{{ skill.icon }}.png" alt="" loading="lazy"></span>
-            {{ skill.name }}
-          </li>
-        }
-      </ul>
-    </div>
-  }
+<section class="container section" aria-labelledby="skills-title" appReveal>
+  <h2 id="skills-title">Herramientas que he utilizado</h2>
+  <div class="groups">
+    @for (group of groups; track group.title) {
+      <div class="panel card card--accent">
+        <h3>{{ group.title }}</h3>
+        <ul>
+          @for (skill of group.skills; track skill.icon) {
+            <li>
+              <span class="icon" [class.dark]="skill.icon === 'SQLServer'"><img src="assets/img/skills/{{ skill.icon }}.{{ skill.ext ?? 'png' }}" alt="" width="28" height="28" loading="lazy" decoding="async"></span>
+              {{ skill.name }}
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
 </section>

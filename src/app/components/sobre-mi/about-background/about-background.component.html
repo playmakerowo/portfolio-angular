@@ -1,0 +1,8 @@
+<div class="pin">
+  @for (bg of backgrounds(); track bg.key; let first = $first) {
+    <picture class="bg__layer" [class.is-active]="active() === bg.key">
+      <source [srcset]="bg.webp" type="image/webp">
+      <img [src]="bg.jpg" alt="" decoding="async" [attr.loading]="first ? null : 'lazy'">
+    </picture>
+  }
+</div>

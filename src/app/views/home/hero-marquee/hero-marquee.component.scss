@@ -1,0 +1,55 @@
+// Muy tenue y con velo del color de fondo para que el texto del hero conserve el contraste AA.
+:host {
+  --shot-w: clamp(10rem, 22vw, 17rem);
+  --gap: clamp(.75rem, 2vw, 1.5rem);
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--gap);
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  opacity: .16;
+  filter: blur(1px) saturate(.8);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 35% 50%, rgb(var(--bg-rgb) / .7), rgb(var(--bg-rgb) / .2) 75%);
+  }
+}
+
+.marquee__track {
+  display: flex;
+  gap: var(--gap);
+  width: max-content;
+  animation: marquee var(--speed) linear infinite;
+}
+
+.marquee__shot {
+  display: block;
+  flex-shrink: 0;
+  width: var(--shot-w);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 1rem;
+}
+
+.marquee__row:nth-child(1) { --speed: 140s; }
+.marquee__row:nth-child(2) { --speed: 170s; .marquee__track { animation-direction: reverse; } }
+
+// La pista contiene 4 copias: desplazar 1/4 (incluido su gap) da un bucle continuo.
+// Con movimiento reducido la regla global de styles.scss anula la animación.
+@keyframes marquee {
+  to { transform: translateX(calc(-25% - var(--gap) / 4)); }
+}
+
+@media (forced-colors: active) {
+  :host { display: none; }
+}

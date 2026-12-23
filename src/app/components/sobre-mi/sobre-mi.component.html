@@ -1,0 +1,31 @@
+<app-about-background [backgrounds]="backgrounds" [active]="activeBg()" />
+
+<section class="container section" aria-labelledby="sobre-mi-title">
+  <h2 id="sobre-mi-title">Sobre mí</h2>
+
+  <div class="group">
+    <h3 id="datos-title">Datos</h3>
+    <ul class="grid" aria-labelledby="datos-title">
+      @for (fact of facts; track fact.label) {
+        <li class="item card card--accent" appReveal [attr.tabindex]="fact.bg ? 0 : null"
+          (mouseenter)="pin(fact.bg)" (mouseleave)="unpin()" (focus)="pin(fact.bg)" (blur)="unpin()">
+          <p class="eyebrow label">{{ fact.label }}</p>
+          <p class="value">{{ fact.value }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+
+  <div class="group">
+    <h3 id="hobbies-title">Hobbies</h3>
+    <ul class="grid" aria-labelledby="hobbies-title">
+      @for (hobby of hobbies; track hobby.title) {
+        <li class="item card card--accent" appReveal [attr.tabindex]="hobby.bg ? 0 : null"
+          (mouseenter)="pin(hobby.bg)" (mouseleave)="unpin()" (focus)="pin(hobby.bg)" (blur)="unpin()">
+          <h4>{{ hobby.title }}</h4>
+          <p class="value">{{ hobby.detail }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

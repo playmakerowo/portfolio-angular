@@ -1,3 +1,6 @@
+/**
+ * Punto de entrada del navegador: arranca la app standalone con la configuración de `app.config.ts`.
+ */
 import { bootstrapApplication } from '@angular/platform-browser';
 import { appConfig } from './app/app.config';
 import { AppComponent } from './app/app.component';

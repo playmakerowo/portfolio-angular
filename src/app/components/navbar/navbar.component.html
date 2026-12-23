@@ -1,14 +1,16 @@
 <header class="bar">
   <div class="container inner">
-    <a class="brand" routerLink="/" aria-label="Jorge Villagra, inicio">JV</a>
+    <a class="brand" routerLink="/" fragment="inicio" aria-label="Jorge Villagra, inicio">Jorge Villagra</a>
     <nav aria-label="Principal">
-      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
-        ariaCurrentWhenActive="page">Inicio</a>
-      <a routerLink="/proyectos" routerLinkActive="active" ariaCurrentWhenActive="page">Proyectos</a>
+      <span class="indicator" aria-hidden="true" [style.--i]="activeIndex()"></span>
+      @for (section of sections; track section.id) {
+        <a routerLink="/" [fragment]="section.id" [attr.data-label]="section.label" [class.active]="active() === section.id"
+          [attr.aria-current]="active() === section.id ? 'location' : null"
+          (click)="select(section.id)">{{ section.label }}</a>
+      }
     </nav>
     <div class="actions">
       <app-cv-button class="compact" />
-      <app-theme-switch />
     </div>
   </div>
 </header>

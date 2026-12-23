@@ -1,0 +1,19 @@
+<div class="more-wrap">
+  <button type="button" class="btn more-toggle" aria-controls="proyectos-mas"
+    [attr.aria-expanded]="open()" (click)="toggle()">
+    {{ open() ? 'Ver menos proyectos' : 'Ver más proyectos' }} ({{ projects().length }})
+    <span class="caret" aria-hidden="true"></span>
+  </button>
+</div>
+
+<!-- Siempre en el DOM para que aria-controls apunte a un elemento existente. Plegado: alto 0
+     (grid 0fr→1fr), inert (sin foco ni árbol de accesibilidad) y visibility oculta tras la transición. -->
+<div class="more-panel" [class.is-open]="open()" [inert]="!open()">
+  <div class="more-panel__inner">
+    <ul id="proyectos-mas" class="mosaic mosaic--compact" aria-label="Más proyectos">
+      @for (project of projects(); track project.id; let i = $index) {
+        <li app-project-card [project]="project" [index]="i" (openDemo)="openDemo.emit($event)"></li>
+      }
+    </ul>
+  </div>
+</div>

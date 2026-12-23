@@ -1,0 +1,38 @@
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0 0 0 1.5rem;
+  list-style: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: .35rem;
+    top: .4rem;
+    bottom: .4rem;
+    width: 2px;
+    background: var(--line);
+  }
+}
+
+.job {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: calc(-1.15rem - 4px);
+    top: .35rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--surface);
+  }
+}
+
+.company { font-weight: 500; color: var(--muted); }
+
+.chips { margin-top: .6rem; }

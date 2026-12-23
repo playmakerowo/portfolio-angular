@@ -1,0 +1,64 @@
+@let p = project();
+<div class="shot">
+  <picture>
+    <source type="image/webp" [attr.srcset]="webpSrcset()" [attr.sizes]="sizes()">
+    <img [src]="p.image.src" [alt]="p.image.alt" [width]="p.image.width" [height]="p.image.height"
+      loading="lazy" decoding="async">
+  </picture>
+  <span class="kind">{{ p.kind }}</span>
+</div>
+<div class="body">
+  <h3>{{ p.name }}</h3>
+  @if (p.status; as status) {
+    <p class="status"><span class="sr-only">Estado: </span>{{ status }}</p>
+  }
+  <p class="summary" [title]="p.summary">{{ p.summary }}</p>
+
+  @if (p.stack.length) {
+    <ul class="chips" [attr.aria-label]="'Tecnologías de ' + p.name">
+      @for (tech of chips(); track tech) {
+        <li>{{ tech }}</li>
+      }
+      @if (extraChips(); as extra) {
+        <li class="more" [title]="extra">
+          <span aria-hidden="true">+{{ p.stack.length - maxChips }}</span>
+          <span class="sr-only">{{ extra }}</span>
+        </li>
+      }
+    </ul>
+  }
+
+  @if (highlights().length) {
+    @if (featured()) {
+      <ul class="highlights" [attr.aria-label]="'Qué construí en ' + p.name">
+        @for (item of highlights(); track item) {
+          <li>{{ item }}</li>
+        }
+      </ul>
+    } @else {
+      <details class="details">
+        <summary>Detalles<span class="sr-only"> de {{ p.name }}</span></summary>
+        <ul class="highlights">
+          @for (item of highlights(); track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </details>
+    }
+  }
+
+  <div class="actions">
+    @if (p.demo; as demo) {
+      @if (embeddable()) {
+        <button #demoBtn type="button" class="btn btn-primary" aria-haspopup="dialog"
+          [attr.aria-label]="demo.label + ': ' + p.name + ' (abre una vista previa)'"
+          (click)="open(demoBtn)">{{ demo.label }}</button>
+      } @else {
+        <a class="btn btn-primary" [href]="demo.url" target="_blank" rel="noopener noreferrer"
+          [attr.aria-label]="demo.label + ': ' + p.name">{{ demo.label }}</a>
+      }
+    }
+    <a class="btn" [href]="p.repo" target="_blank" rel="noopener noreferrer"
+      [attr.aria-label]="'Ver código de ' + p.name">Código</a>
+  </div>
+</div>

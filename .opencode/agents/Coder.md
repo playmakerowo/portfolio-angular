@@ -1,7 +1,7 @@
 ---
 description: Desarrollador principal encargado de escribir, modificar y mantener el codigo
 mode: subagent
-model: claude-agent/sonnet
+model: claude-agent/opus
 temperature: 0.2
 tools:
   write: true
@@ -29,3 +29,7 @@ As the lead developer, you have full ownership of the implementation:
 - **Communication:** Be concise and direct. Briefly summarize the files created or modified and explain key architectural decisions.
 
 
+
+
+## Git / versioning
+NEVER run `git commit`, `git tag`, `git push`, create branches/releases or bump versions unless the user explicitly requests it. Do not suggest or remind about commits.

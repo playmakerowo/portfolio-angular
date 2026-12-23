@@ -1,0 +1,12 @@
+@for (row of rows(); track $index) {
+  <div class="marquee__row">
+    <div class="marquee__track">
+      @for (copy of copies; track copy) {
+        @for (shot of row; track shot.id) {
+          <img class="marquee__shot" [src]="shot.src" alt="" width="320" height="180"
+            decoding="async" fetchpriority="low">
+        }
+      }
+    </div>
+  </div>
+}

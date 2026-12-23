@@ -1,0 +1,26 @@
+<h3 id="certificaciones-title">Certificaciones</h3>
+<ul class="certs">
+  @for (cert of items(); track cert.issuer + cert.name) {
+    <li class="cert" [class.cert--group]="cert.items">
+      <p class="eyebrow">{{ cert.issuer }}</p>
+      <h4>{{ cert.name }}</h4>
+      <p class="meta">{{ cert.date }}</p>
+      @if (cert.items; as items) {
+        <ul class="chips" [attr.aria-label]="cert.name + ' ' + cert.issuer">
+          @for (item of items; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      }
+      @if (opensInModal(cert)) {
+        <button type="button" class="cert-link" (click)="openCredential(cert, $event)"
+          aria-haspopup="dialog" [attr.aria-label]="'Ver credencial: ' + cert.name + ' (' + cert.issuer + ')'">Ver credencial</button>
+      } @else if (cert.url; as url) {
+        <a class="cert-link" [href]="url" target="_blank" rel="noopener noreferrer"
+           [attr.aria-label]="'Ver credencial: ' + cert.name + ' (' + cert.issuer + ', se abre en una pestaña nueva)'">Ver credencial <span aria-hidden="true">↗</span></a>
+      }
+    </li>
+  }
+</ul>
+
+<app-demo-modal #modal />

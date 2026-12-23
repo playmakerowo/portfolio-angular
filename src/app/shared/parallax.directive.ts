@@ -1,10 +1,21 @@
+/**
+ * Directiva `appParallax`: parallax sutil de la foto del hero (HomeComponent).
+ */
 import { Directive, ElementRef, NgZone, OnDestroy, OnInit, inject } from '@angular/core';
 import { motionAllowed, observeViewport } from './viewport';
 
+/** Factor de desplazamiento respecto a la distancia al centro del viewport. */
 const SPEED = 0.05;
+/** Desplazamiento máximo (px) en cada sentido. */
 const MAX_OFFSET = 14;
 
-/** Parallax sutil: desplaza la imagen según su distancia al centro de la pantalla. */
+/**
+ * Parallax sutil: desplaza la imagen según su distancia al centro de la pantalla.
+ * A11Y: desactivado con prefers-reduced-motion.
+ * PERF: solo escucha scroll/resize (pasivos) mientras el elemento es visible, agrupa en un rAF
+ * y usa `translate` (compositor, sin layout).
+ * Limpieza: quita listeners, observer y frame pendiente en ngOnDestroy.
+ */
 @Directive({ selector: '[appParallax]', standalone: true })
 export class ParallaxDirective implements OnInit, OnDestroy {
   private readonly element: HTMLElement = inject(ElementRef).nativeElement;

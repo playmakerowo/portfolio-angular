@@ -1,7 +1,23 @@
+// =============================================================================
+// Estilos globales del portafolio.
+// Índice:
+//   1. Tokens (variables CSS: colores, tipografía, velos)
+//   2. Base y layout (reset, tipografía, contenedor, secciones)
+//   3. Bandas y fondos fijados ("pinned")
+//   4. Componentes compartidos (card, panel, mosaic, chips, eyebrow, reveal, botones)
+//   5. Utilidades (sr-only, gif-text, view transitions, reduced motion)
+// Los estilos propios de cada componente viven en su .scss; aquí solo lo reutilizado.
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// 1. Tokens
+// -----------------------------------------------------------------------------
 // Paleta azul eléctrico.
-// Oscuro (por defecto).
+// Solo tema oscuro.
+// Los pares `*-rgb` (canales sueltos) permiten componer transparencias: rgb(var(--bg-rgb) / .5).
 :root {
   --bg: #050d1f;
+  --bg-rgb: 5 13 31;
   --surface: #0b1a36;
   --tile: #050d1f;
   --media: #102c63;
@@ -19,41 +35,44 @@
   --title-edge: rgb(207 234 255 / .45);
   --title-shadow: rgb(0 217 255 / .3);
   --display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --band-alt: #0d1f40;
+  --band-alt-rgb: 13 31 64;
+  // Velo sobre fotos de banda (arriba → abajo): ligero para que la foto se vea.
+  // Opacidad del color de la banda sobre la foto (0 = foto pura, 1 = color liso). .48–.56 deja la
+  // foto reconocible; el contraste AA del texto lo garantizan el halo (.on-photo) y las tarjetas
+  // sólidas, junto con --photo-filter que baja brillo/saturación de la imagen.
+  --veil-top: .48;
+  --veil-bottom: .56;
+  // Contacto conserva su velo original (móvil); la foto se atenúa con filtro, no solo con velo.
+  --contacto-veil-top: .55;
+  --contacto-veil-bottom: .62;
+  --photo-filter: saturate(.75) brightness(.9) blur(1px);
+  --band-hero: radial-gradient(60rem 32rem at 85% 0%, rgb(0 217 255 / .14), transparent 70%), var(--bg);
+  --error: #ffa8a8;
   color-scheme: dark;
 }
 
-// Claro. Todos los pares texto/fondo cumplen WCAG AA.
-:root[data-theme='light'] {
-  --bg: #eef5ff;
-  --surface: #fff;
-  --tile: #edf4fe;
-  --media: #d8e9ff;
-  --highlight: #001a4d;
-  --on-highlight: #fff;
-  --accent: #005fcc;
-  --on-accent: #fff;
-  --text: #07142e;
-  --muted: #41557a;
-  --line: #d2e1f5;
-  --line-hover: #5c93dd;
-  --icon-bg: #ddedff;
-  --shadow: 0 .5rem 1.5rem rgb(0 26 77 / .08);
-  --shadow-hover: 0 1rem 2.25rem rgb(0 95 204 / .18);
-  --title-edge: rgb(0 26 77 / .7);
-  --title-shadow: rgb(0 26 77 / .35);
-  color-scheme: light;
-}
 
+// -----------------------------------------------------------------------------
+// 2. Base y layout
+// -----------------------------------------------------------------------------
 *,
 *::before,
 *::after { box-sizing: border-box; }
+
+// Compensa la barra fija al saltar a un fragmento (#proyectos).
+html { scroll-padding-top: calc(var(--nav-h) + 1rem); }
+
+// A11Y: scroll suave solo si el usuario no pidió reducir el movimiento.
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
   font: 1.0625rem/1.6 'Figtree', system-ui, sans-serif;
-  transition: background-color .3s, color .3s;
 }
 
 h1,
@@ -67,6 +86,7 @@ h3 {
 
 a { color: inherit; text-underline-offset: .25em; }
 
+// A11Y: foco visible y de alto contraste en todo el sitio (solo teclado, vía :focus-visible).
 :focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
@@ -77,22 +97,262 @@ a { color: inherit; text-underline-offset: .25em; }
   margin-inline: auto;
 }
 
-.page { padding-top: 2rem; }
 .section { margin-top: var(--stack); }
 .section > h2 { font-size: clamp(1.75rem, 5vw, 3rem); margin-bottom: 1.5rem; }
 .lead { max-width: 34rem; margin: .75rem 0 0; color: var(--muted); font-size: 1.2rem; }
 
-:root { --stack: clamp(1.25rem, 3vw, 2rem); }
+:root {
+  --stack: clamp(1.25rem, 3vw, 2rem);
+  // Alto de la barra sticky (navbar). En pantallas estrechas el menú pasa a una segunda fila.
+  --nav-h: 4.5rem;
+}
 
+@media (max-width: 1100px) {
+  :root { --nav-h: 7.5rem; }
+}
+
+// -----------------------------------------------------------------------------
+// 3. Bandas y fondos fijados ("pinned")
+// -----------------------------------------------------------------------------
+// Estructura de una banda con foto (ver home.component.html):
+//   <div class="band band--image band--codigo" id="…">
+//     <div class="band__bg" aria-hidden="true"><div class="band__pin"></div></div>   ← fondo
+//     <app-…/>                                                                       ← contenido
+//   </div>
+// Variantes: .band--alt (tono alterno), .band--hero, .band--image (+ modificador con --band-image)
+// y .band--layered (las capas las pinta un componente hijo, p. ej. sobre-mi).
+
+// Franjas a ancho completo que alternan el fondo entre secciones.
+.band {
+  background: var(--bg);
+  padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+.band--alt { background: var(--band-alt); }
+.band--hero { background: var(--band-hero); }
+.band .section { margin-top: 0; }
+
+// Banda con foto de fondo: cada modificador define su propia --band-image.
+// El velo usa el color de fondo del tema (--veil-rgb); con .band--alt toma el tono alterno.
+// La foto vive en .band__pin (ver "Fondo fijado" abajo), no en el fondo de la banda.
+.band--image {
+  --veil-rgb: var(--bg-rgb);
+  background: rgb(var(--veil-rgb));
+
+  &.band--alt { --veil-rgb: var(--band-alt-rgb); }
+
+  // Foto (::before, atenuada con --photo-filter) y velo (::after) en capas separadas para que el
+  // filtro solo afecte a la imagen. Contacto pinta su propio fondo en .band__pin (ver abajo).
+  &:not(.band--contacto) .band__pin {
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+    }
+
+    // Margen negativo: el desenfoque no deja bordes translúcidos (.band__bg recorta).
+    &::before {
+      inset: -4px;
+      background: var(--band-image, none) center / cover no-repeat;
+      filter: var(--photo-filter, none);
+    }
+
+    &::after {
+      inset: 0;
+      background: linear-gradient(rgb(var(--veil-rgb) / var(--veil-top)), rgb(var(--veil-rgb) / var(--veil-bottom)));
+    }
+  }
+}
+
+.band--codigo {
+  --band-image: image-set(
+    url(assets/img/backgrounds/codigo.webp) type('image/webp'),
+    url(assets/img/backgrounds/codigo.jpg) type('image/jpeg')
+  );
+}
+
+.band--ciudad {
+  --band-image: image-set(
+    url(assets/img/backgrounds/ciudad.webp) type('image/webp'),
+    url(assets/img/backgrounds/ciudad.jpg) type('image/jpeg')
+  );
+}
+
+.band--contacto {
+  --band-image: image-set(
+    url(assets/img/backgrounds/contacto.webp) type('image/webp'),
+    url(assets/img/backgrounds/contacto.jpg) type('image/jpeg')
+  );
+
+  // La foto lleva su leyenda ("Let's discuss it") pegada al borde inferior: se ancla abajo, justo
+  // por encima de la zona de fundido (--band-fade), y el velo se aclara sobre la leyenda.
+  // Proporción de la imagen 6:5 (500×417). El pin no supera la banda para no recortar la leyenda
+  // cuando la banda es más baja que la pantalla.
+  .band__pin { height: min(100lvh, 100%); }
+
+  // Borde inferior suave: la foto acaba en la encimera beige justo bajo la leyenda. Una franja
+  // fina del mismo tono funde la costura (sin tocar la leyenda, que acaba a ~1.7% del borde) y
+  // una prolongación por debajo se desvanece hacia el color de la banda en --band-fade.
+  --cat-edge-rgb: 224 214 171;
+  --cat-seam: linear-gradient(to top, rgb(var(--cat-edge-rgb)), rgb(var(--cat-edge-rgb) / 0));
+  --cat-tail: linear-gradient(
+    to bottom,
+    rgb(var(--cat-edge-rgb)),
+    rgb(var(--cat-edge-rgb) / .55) 35%,
+    rgb(var(--cat-edge-rgb) / .15) 70%,
+    rgb(var(--cat-edge-rgb) / 0)
+  );
+
+  // Móvil: la foto entera a lo ancho, abajo; por encima se funde con el velo. Padding inferior
+  // extra para que la leyenda quede bajo el formulario y no tapada por la tarjeta.
+  @media (max-width: 899.98px) {
+    --cat-h: calc(100vw / 1.2);
+    --veil-top: var(--contacto-veil-top);
+    --veil-bottom: var(--contacto-veil-bottom);
+    padding-bottom: calc(var(--band-fade) + var(--cat-h) * .16 + 1rem);
+
+    .band__pin {
+      background:
+        linear-gradient(
+          to top,
+          rgb(var(--veil-rgb) / .12) calc(var(--band-fade) + var(--cat-h) * .16),
+          rgb(var(--veil-rgb) / var(--veil-bottom)) calc(var(--band-fade) + var(--cat-h) * .4),
+          rgb(var(--veil-rgb) / var(--veil-top)) calc(var(--band-fade) + var(--cat-h) * .8),
+          rgb(var(--veil-rgb)) calc(var(--band-fade) + var(--cat-h))
+        ),
+        var(--cat-seam) center bottom var(--band-fade) / 100vw calc(var(--cat-h) * .012) no-repeat,
+        var(--band-image, none) center bottom var(--band-fade) / 100vw auto no-repeat,
+        var(--cat-tail) center bottom / 100vw var(--band-fade) no-repeat;
+    }
+  }
+
+  // Escritorio: la foto ocupa solo la mitad izquierda, con velo más ligero para que el gato y
+  // su texto se lean, y se funde hacia el color de la banda por su borde derecho. El formulario
+  // queda sobre el color liso de la banda.
+  @media (min-width: 900px) {
+    --veil-top: .18;
+    --veil-bottom: .28;
+    // Alto mínimo para que la foto (alto = pin − fundido) cubra el ancho de media pantalla.
+    min-height: calc(50vw / 1.2 + var(--band-fade));
+
+    .band__pin {
+      background:
+        linear-gradient(
+          to top,
+          rgb(var(--veil-rgb) / .08) calc(var(--band-fade) + (100% - var(--band-fade)) * .16),
+          rgb(var(--veil-rgb) / var(--veil-bottom)) calc(var(--band-fade) + (100% - var(--band-fade)) * .35),
+          rgb(var(--veil-rgb) / var(--veil-top))
+        ),
+        var(--cat-seam) center bottom var(--band-fade) / 100% calc((100% - var(--band-fade)) * .012) no-repeat,
+        var(--band-image, none) center bottom var(--band-fade) / auto calc(100% - var(--band-fade)) no-repeat,
+        var(--cat-tail) center bottom / 100% var(--band-fade) no-repeat;
+    }
+
+    .band__bg {
+      right: 50%;
+      -webkit-mask-image: var(--band-fade-mask), linear-gradient(to right, #000 70%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image: var(--band-fade-mask), linear-gradient(to right, #000 70%, transparent);
+      mask-composite: intersect;
+    }
+  }
+}
+
+// Banda cuyas capas de fondo las pinta el componente hijo (p. ej. crossfade de sobre-mi).
+// El velo único lo pinta el componente con --veil-rgb (tono alterno si la banda es .band--alt).
+.band--layered {
+  --veil-rgb: var(--bg-rgb);
+
+  &.band--alt { --veil-rgb: var(--band-alt-rgb); }
+}
+
+// Fondo fijado al viewport sin background-attachment: fixed (roto en iOS y costoso al repintar).
+// Técnica: contenedor absoluto que recorta + capa sticky de una pantalla de alto.
+// .band__bg recorta a la banda (clip-path no crea contenedor de scroll, así que sticky sigue
+// refiriéndose al viewport); .band__pin mide una pantalla y se queda pegado arriba mientras la
+// banda pasa, y sale con ella cuando llega su borde inferior. Si la banda es más baja que la
+// pantalla, el pin la sobrepasa y el recorte la deja cubierta por completo.
+.band--image,
+.band--layered {
+  position: relative;
+  isolation: isolate;
+}
+
+// En .band--layered el host del componente queda estático: sus capas se posicionan contra la banda.
+.band--image > :not(.band__bg) { position: relative; z-index: 1; }
+
+.band__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  clip-path: inset(0);
+  pointer-events: none;
+  // La foto se desvanece hacia el fondo sólido de la banda en sus bordes (ver "Transiciones").
+  -webkit-mask-image: var(--band-fade-mask);
+  mask-image: var(--band-fade-mask);
+}
+
+// Transiciones suaves entre bandas: las fotos se funden con un degradado en sus bordes y las
+// bandas alternas pasan a --bg en los extremos, así todas las bandas se encuentran en --bg
+// y el cambio de sección queda difuminado en vez de una línea dura (en ambos temas).
+// La máscara va en el contenedor recortado, no en la capa sticky, así el pin sigue funcionando.
+:root {
+  --band-fade: clamp(3rem, 8vw, 5.5rem);
+  --band-fade-mask: linear-gradient(
+    transparent,
+    #000 var(--band-fade),
+    #000 calc(100% - var(--band-fade)),
+    transparent
+  );
+}
+
+.band.band--alt {
+  background: linear-gradient(
+    rgb(var(--bg-rgb)),
+    rgb(var(--band-alt-rgb)) var(--band-fade),
+    rgb(var(--band-alt-rgb)) calc(100% - var(--band-fade)),
+    rgb(var(--bg-rgb))
+  );
+}
+
+.band__pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  // lvh: cubre también cuando la barra del navegador móvil se oculta (svh dejaría un hueco).
+  height: 100lvh;
+}
+
+// Texto directo sobre la foto (no en tarjetas): halo del color del velo para mantener AA
+// aunque el velo sea ligero. Las tarjetas conservan su fondo sólido.
+// .on-photo: mismo halo para texto suelto sobre foto fuera de esos títulos (p. ej. intro de contacto).
+:is(.band--image, .band--layered) :is(.section > h2, .group > h3),
+.on-photo {
+  text-shadow:
+    0 0 .2rem rgb(var(--veil-rgb)),
+    0 0 .6rem rgb(var(--veil-rgb)),
+    0 0 1.5rem rgb(var(--veil-rgb) / .85);
+}
+
+// Separación entre experiencia y skills dentro de la misma banda.
+.band__stack > * + * { display: block; margin-top: clamp(3rem, 8vw, 6rem); }
+
+// A11Y: en modo de alto contraste (forced colors) se quitan las fotos y queda el color del sistema.
+@media (forced-colors: active) {
+  .band--image { background: Canvas; }
+  .band__bg { display: none; }
+}
+
+// -----------------------------------------------------------------------------
+// 4. Componentes compartidos
+// -----------------------------------------------------------------------------
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 1.5rem;
   box-shadow: var(--shadow);
-  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background-color .3s;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
-
-.card-padded { padding: clamp(1.25rem, 4vw, 3rem); }
 
 // Solo con puntero real: en táctil el hover queda "pegado".
 @media (hover: hover) {
@@ -103,7 +363,61 @@ a { color: inherit; text-underline-offset: .25em; }
   }
 }
 
+// Tarjeta con filete superior de acento (paneles de experiencia, skills, sobre mí).
+.card--accent { border-top: 4px solid var(--accent); }
+
+// Panel con título y lista (experiencia y skills).
+.panel {
+  padding: 1.5rem;
+
+  > h3 { font-size: 1.25rem; margin: 0 0 1rem; }
+
+  h4 { margin: 0; font-size: 1.05rem; line-height: 1.3; }
+
+  .meta { margin: .2rem 0 0; font-size: .875rem; color: var(--muted); }
+
+  .summary { margin: .5rem 0 0; }
+}
+
+// Mosaico de tarjetas: tantas columnas como quepan con un mínimo de --mosaic-min.
+.mosaic {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--mosaic-min, 18rem)), 1fr));
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+// Etiquetas de tecnologías (proyectos, trayectoria, certificaciones).
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  > li {
+    padding: .15rem .6rem;
+    border-radius: 999px;
+    font-size: .8rem;
+    background: var(--tile);
+  }
+}
+
+// Antetítulo en mayúsculas (emisor de certificación, etiqueta de dato).
+.eyebrow {
+  margin: 0;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 // Entrada al hacer scroll (appReveal). Anima `translate` para no pisar el `transform` del hover.
+// A11Y: `:not(:focus-within)` evita que un elemento enfocado con teclado quede invisible.
 .reveal:not(.is-visible):not(:focus-within) { opacity: 0; }
 .reveal.is-visible { animation: reveal .6s ease-out backwards; }
 
@@ -120,11 +434,23 @@ a { color: inherit; text-underline-offset: .25em; }
   padding: .65rem 1.4rem;
   border: 2px solid var(--highlight);
   border-radius: 999px;
-  font-weight: 600;
   text-decoration: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
   transition: background-color .2s, color .2s;
 
   &:hover { background: var(--highlight); color: var(--on-highlight); }
+  &:disabled { cursor: not-allowed; opacity: .7; }
+}
+
+// Botón secundario sobre fondo de sección.
+.btn--ghost { background: var(--surface); color: var(--text); }
+
+.btn--icon {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
 }
 
 .btn-primary {
@@ -133,6 +459,10 @@ a { color: inherit; text-underline-offset: .25em; }
   color: var(--on-accent);
 }
 
+// -----------------------------------------------------------------------------
+// 5. Utilidades
+// -----------------------------------------------------------------------------
+// A11Y: texto solo para lectores de pantalla.
 .sr-only {
   position: absolute;
   width: 1px;
@@ -158,10 +488,76 @@ a { color: inherit; text-underline-offset: .25em; }
   .gif-text { background: none; color: CanvasText; filter: none; }
 }
 
+// Navbar: indicador deslizante del switch segmentado (--x/--w medidos por JS; sin JS, columnas
+// iguales aproximadas con --i/--count). Movido aquí desde navbar.component.scss por presupuesto.
+app-navbar .indicator {
+  position: absolute;
+  inset-block: var(--pad);
+  left: 0;
+  width: var(--w, calc((100% - 2 * var(--pad)) / var(--count)));
+  border-radius: 999px;
+  background: var(--highlight);
+  transform: translateX(var(--x, calc(var(--pad) + var(--i, 0) * 100%)));
+  transition: transform .35s cubic-bezier(.4, 0, .2, 1), width .35s cubic-bezier(.4, 0, .2, 1);
+}
+
+@media (forced-colors: active) {
+  app-navbar .indicator { background: Highlight; }
+}
+
+// Demo modal: contenedor <dialog>, backdrop y animación de apertura (resto en demo-modal.component.scss).
+.demo-modal {
+  width: min(90vw, 90rem);
+  height: 85vh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+
+  &::backdrop { background: rgb(0 0 0 / .65); }
+
+  // Credenciales: certificado apaisado, más estrecho que una demo.
+  &--credential { width: min(90vw, 1000px); height: 80vh; }
+
+  // Credencial como imagen (captura + enlace de verificación).
+  .shot {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: .75rem; height: 100%; margin: 0; padding: 1rem; overflow: auto;
+
+    img { max-width: 100%; max-height: calc(100% - 3rem); width: auto; height: auto; object-fit: contain; }
+    figcaption { color: var(--muted); text-align: center; }
+    a { margin-left: .5rem; font-weight: 600; color: var(--accent); }
+  }
+
+  @media (max-width: 40rem) {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+
+    &,
+    &--credential { width: 100vw; height: 100dvh; }
+  }
+}
+
+@keyframes pop-in { from { opacity: 0; transform: translateY(.75rem) scale(.98); } }
+@keyframes fade-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .demo-modal[open] { animation: pop-in .22s ease-out; }
+  .demo-modal[open]::backdrop { animation: fade-in .22s ease-out; }
+}
+
 // Transición entre pestañas (View Transitions API).
 ::view-transition-old(root) { animation-duration: .15s; }
 ::view-transition-new(root) { animation-duration: .3s; }
 
+// A11Y: corte global de animaciones/transiciones con prefers-reduced-motion (incluye marquee,
+// crossfade de sobre-mi, indicador del navbar, reveal y View Transitions).
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

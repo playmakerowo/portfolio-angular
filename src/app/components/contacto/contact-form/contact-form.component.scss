@@ -1,0 +1,107 @@
+.form {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+
+  &:hover { transform: none; }
+}
+
+p { margin: 0; }
+
+.field {
+  display: grid;
+  gap: .4rem;
+}
+
+label { font-weight: 600; }
+
+.optional,
+.count,
+.status { color: var(--muted); }
+
+.optional { font-weight: 400; }
+
+input,
+textarea {
+  width: 100%;
+  padding: .7rem .9rem;
+  border: 1px solid var(--line-hover);
+  border-radius: .75rem;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  transition: border-color .2s;
+
+  &:focus-visible { outline-offset: 2px; border-color: var(--accent); }
+
+  &[aria-invalid='true'] { border-color: var(--error); border-width: 2px; }
+}
+
+textarea {
+  resize: vertical;
+  min-height: 9rem;
+}
+
+.count {
+  justify-self: end;
+  font-size: .875rem;
+}
+
+.error,
+.status--error { color: var(--error); font-weight: 600; }
+
+.error { font-size: .9375rem; }
+
+.actions,
+.fallback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1rem;
+}
+
+.status {
+  flex: 1 1 14rem;
+  min-height: 1.6em;
+  font-size: .9375rem;
+
+  &:focus:not(:focus-visible) { outline: none; }
+  &--success { color: var(--text); font-weight: 600; }
+}
+
+// Separador decorativo "o" entre el envío por formulario y WhatsApp.
+.divider {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  color: var(--muted);
+  font-size: .875rem;
+
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line-hover);
+  }
+}
+
+// Canal alternativo: contorno verde WhatsApp (≥3:1 borde, texto AA sobre la tarjeta).
+.whatsapp {
+  --wa: #25d366;
+  justify-content: center;
+  width: 100%;
+  border-color: var(--wa);
+  color: var(--text);
+
+  svg { color: var(--wa); transition: color .2s; }
+
+  &:hover { background: var(--wa); color: #04210f; }
+  &:hover svg { color: currentColor; }
+}
+
+@media (forced-colors: active) {
+  .whatsapp { border-color: ButtonText; }
+
+  [aria-invalid='true'] { border-color: Mark; }
+}

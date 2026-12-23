@@ -1,8 +1,17 @@
-<section class="container section card card-padded" appReveal>
-  <h2>Experiencia</h2>
-  <ul>
-    <li><strong><span class="sr-only">+4</span><span aria-hidden="true">+<span appCountUp="4"></span></span> años</strong> de experiencia</li>
-    <li><strong>Título</strong> Ingeniería Informática</li>
-    <li><strong>Certificado</strong> Web Design</li>
-  </ul>
+<section class="container section" aria-labelledby="experiencia-title">
+  <h2 id="experiencia-title">Experiencia</h2>
+  <div class="layout">
+    <div class="panel card card--accent achievement" appReveal>
+      <h3>
+        <span class="sr-only">+{{ achievement.count }}</span><span aria-hidden="true">+<span [appCountUp]="achievement.count"></span></span>
+        {{ achievement.headline }}
+      </h3>
+      <p class="eyebrow">{{ achievement.credential }}</p>
+      <p class="summary">{{ achievement.detail }}</p>
+    </div>
+
+    <section app-timeline class="timeline-panel" [jobs]="jobs" appReveal></section>
+    <section app-education class="education-panel" [items]="education" appReveal></section>
+    <section app-certifications class="certs-panel" [items]="certifications" appReveal></section>
+  </div>
 </section>

@@ -1,65 +1,110 @@
 {
-  "version": 1,
   "skills": {
+    "PR Review": {
+      "commit": "cf127efb76688ca3491503572f1d92bb8de19eda",
+      "computedHash": "e7f931e12735e1a8735b1f57d6892fdb1bad268e4cb4c5aa9e208d31c421b375",
+      "skillPath": ".agent/skills/pr_review/SKILL.md",
+      "source": "angular/angular",
+      "sourceType": "github"
+    },
     "accessibility": {
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "computedHash": "c668809f5df57feb87cc06f1bc37fb340d1d92e26bacb6edbeab9258d22e76a5",
+      "skillPath": "skills/accessibility/SKILL.md",
       "source": "addyosmani/web-quality-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "2174f783a038a7ca4869c4c18e14726ec13b9c6b705d59253f647d0ca37cb78d"
+      "sourceType": "github"
     },
     "adev-writing-guide": {
+      "commit": "cf127efb76688ca3491503572f1d92bb8de19eda",
+      "computedHash": "3bdcc50de384c43183cb70b3d99839cf0f070bd0273ebce9824f1dad259b62b8",
+      "skillPath": ".agent/skills/adev-writing-guide/SKILL.md",
       "source": "angular/angular",
-      "sourceType": "autoskills-registry",
-      "computedHash": "c7ab4fc48e0edcefb0b8a2ec19ce724fe02c0f068f384fe5c0b9de6b39f6f197"
+      "sourceType": "github"
     },
     "angular-developer": {
+      "commit": "6b2c5ca70190a8109e2c391251634eed2a521959",
+      "computedHash": "c9e2962f544a1866b60af1d5d8d0cb6ae29d976be0f72d0cf0351a52f513d862",
+      "skillPath": "angular-developer/SKILL.md",
       "source": "angular/skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "959729aa281538edc7fdfed3e71250d4eae2b863a08cb89e32fc932ea94ae9cf"
+      "sourceType": "github"
+    },
+    "core-web-vitals": {
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "computedHash": "de50c203aa9dafa8dee9dd8c06782e3fc610704b83c1c408e4c5ee2337c4cd2a",
+      "skillPath": "skills/core-web-vitals/SKILL.md",
+      "source": "addyosmani/web-quality-skills",
+      "sourceType": "github"
     },
     "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
       "source": "anthropics/skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "a4e6516a601f72ffd8bcd0d64609e8ba724d2ce92569a059a6890a5caadf072b"
+      "sourceType": "github"
     },
     "nodejs-backend-patterns": {
+      "commit": "bde04ee1a028563f31c3175e120285037569a438",
+      "computedHash": "e478380e9c9d245d0c4caf6574d00934aca71fc62101e571262cdd26f958f4f1",
+      "skillPath": "plugins/javascript-typescript/skills/nodejs-backend-patterns/SKILL.md",
       "source": "wshobson/agents",
-      "sourceType": "autoskills-registry",
-      "computedHash": "ec099fc7d7ece12e8a89c24b12eff36f27dd243db15c5a70f3df8406ec9c738e"
+      "sourceType": "github"
     },
     "nodejs-best-practices": {
-      "source": "sickn33/antigravity-awesome-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "2c543ab51c9c4093c8a94aa615f39ca55d93835816aeeaa5bbd89261d85c584c"
+      "commit": "4d26a7ef46f7678992d2eb8876cc7241bbb683a8",
+      "computedHash": "ea8f48dbe1451ea38792dfa07ba1a0825a2b7a06760d80f58be17d6d619cb0f3",
+      "skillPath": "skills/nodejs-best-practices/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
     },
-    "pr_review": {
-      "source": "angular/angular",
-      "sourceType": "autoskills-registry",
-      "computedHash": "f53bb16d1a293a3440f04a607a78a7c0c908739e712592e39c484259354c889b"
+    "performance": {
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "computedHash": "06902ebc4a8b91bfb8d1a99a03f186f0535b03d1a776ef751206104ef9b86c4c",
+      "skillPath": "skills/performance/SKILL.md",
+      "source": "addyosmani/web-quality-skills",
+      "sourceType": "github"
     },
     "reference-compiler-cli": {
+      "commit": "cf127efb76688ca3491503572f1d92bb8de19eda",
+      "computedHash": "a3ece443e3247fc77a967da9e7edfb04013de4a8f3649b09d276ae12d2b92c4c",
+      "skillPath": ".agent/skills/reference-compiler-cli/SKILL.md",
       "source": "angular/angular",
-      "sourceType": "autoskills-registry",
-      "computedHash": "03610c5196684d4ba6b6079bc3b2c8d28645ce1bc4443dc62dbc78b444684dad"
+      "sourceType": "github"
     },
     "reference-core": {
+      "commit": "cf127efb76688ca3491503572f1d92bb8de19eda",
+      "computedHash": "102342740d6c16935f10b44fe88d7221b7a0785762fddd1a22fddbdf6c436a11",
+      "skillPath": ".agent/skills/reference-core/SKILL.md",
       "source": "angular/angular",
-      "sourceType": "autoskills-registry",
-      "computedHash": "c198e0de139cef99e8dd330132a27981a5e1d298be2ecf485f8af81162ad474a"
+      "sourceType": "github"
     },
     "reference-signal-forms": {
+      "commit": "cf127efb76688ca3491503572f1d92bb8de19eda",
+      "computedHash": "971e7c0b434b982e1fc5254c6e032d6e412ab69f9460a0d664df5ae8ff3c5063",
+      "skillPath": ".agent/skills/reference-signal-forms/SKILL.md",
       "source": "angular/angular",
-      "sourceType": "autoskills-registry",
-      "computedHash": "96b33fe80f33529bb3050a6c0a81c69cf7f91b80b886e27a3571399fecb2722d"
+      "sourceType": "github"
     },
     "seo": {
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "computedHash": "fa30e94756c5c40663f4527e8220a985393abbe3a6256e43d02589948027467e",
+      "skillPath": "skills/seo/SKILL.md",
       "source": "addyosmani/web-quality-skills",
-      "sourceType": "autoskills-registry",
-      "computedHash": "7495da57766c99f787a729d4a21234ecb5d29d90f304a0d9a5996dcdc1eec048"
+      "sourceType": "github"
     },
     "typescript-advanced-types": {
+      "commit": "bde04ee1a028563f31c3175e120285037569a438",
+      "computedHash": "4ec5abb7c8d48abd6dfea0c4acd9816b5e114ac4c8da9be0fdac68bed92e9abf",
+      "skillPath": "plugins/javascript-typescript/skills/typescript-advanced-types/SKILL.md",
       "source": "wshobson/agents",
-      "sourceType": "autoskills-registry",
-      "computedHash": "cb5d18bc19191b388cc49c15ff98dcbc714fa343373d078be00833e8a18ef291"
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

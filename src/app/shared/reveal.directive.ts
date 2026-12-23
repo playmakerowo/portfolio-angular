@@ -1,7 +1,15 @@
+/**
+ * Directiva `appReveal`: animación de entrada al hacer scroll. Usada en secciones, tarjetas y
+ * como hostDirective de ProjectCardComponent.
+ */
 import { Directive, ElementRef, OnDestroy, OnInit, inject } from '@angular/core';
 import { motionAllowed, observeViewport } from './viewport';
 
-/** Fade-in + slide-up la primera vez que el elemento entra en pantalla. Estilos en styles.scss. */
+/**
+ * Fade-in + slide-up la primera vez que el elemento entra en pantalla. Estilos en styles.scss.
+ * A11Y: con reduced motion no se oculta nada; en CSS, un elemento con foco dentro nunca queda invisible.
+ * Limpieza: deja de observar tras revelarse o al destruirse.
+ */
 @Directive({ selector: '[appReveal]', standalone: true })
 export class RevealDirective implements OnInit, OnDestroy {
   private readonly element: HTMLElement = inject(ElementRef).nativeElement;

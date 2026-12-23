@@ -1,0 +1,73 @@
+.more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(1.25rem, 3vw, 2rem);
+}
+
+.more-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.caret {
+  width: .5rem;
+  height: .5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform .2s ease;
+
+  [aria-expanded='true'] > & { transform: translateY(2px) rotate(-135deg); }
+}
+
+// El alto se anima con grid-template-rows 0fr → 1fr. visibility pasa a hidden al terminar el
+// cierre (retardo = duración) y a visible al instante al abrir.
+.more-panel {
+  --dur: .4s;
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows var(--dur) ease, visibility 0s linear var(--dur);
+
+  &.is-open {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition: grid-template-rows var(--dur) ease, visibility 0s;
+  }
+}
+
+// overflow: clip + margen: recorta durante la animación sin cortar la sombra/elevación del hover.
+.more-panel__inner {
+  min-height: 0;
+  overflow: hidden;
+  overflow: clip;
+  overflow-clip-margin: 1.25rem;
+}
+
+.mosaic--compact {
+  --mosaic-min: 15rem;
+  margin-top: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+// Tiles: fade + leve desplazamiento escalonado (--i). Usa `translate` para no pisar el `transform`
+// del hover de .card. Sustituye a la entrada de appReveal dentro del desplegable.
+.more-panel .tile {
+  opacity: 0;
+  translate: 0 .75rem;
+  animation: none;
+  transition:
+    opacity .25s ease,
+    translate .25s ease,
+    transform .25s ease,
+    box-shadow .25s ease,
+    border-color .25s ease;
+}
+
+.more-panel.is-open .tile {
+  --delay: calc(.08s + min(var(--i, 0), 8) * .04s);
+  opacity: 1;
+  translate: none;
+  transition-delay: var(--delay), var(--delay), 0s, 0s, 0s;
+  transition-duration: .35s, .35s, .25s, .25s, .25s;
+}
